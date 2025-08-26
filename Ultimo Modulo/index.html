@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastro de Produtos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cadastro de Produtos</h1>
+    <form id="form-produto">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome"><br><br>
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao"></textarea><br><br>
+        <label for="preco">Preço:</label>
+        <input type="number" id="preco" name="preco"><br><br>
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" name="quantidade"><br><br>
+        <button id="btn-salvar">Salvar</button>
+    </form>
+    <table id="tabela-produtos">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="corpo-tabela">
+        </tbody>
+    </table>
+
+    <script>
+        let produtos = [];
+
+        document.getElementById('btn-salvar').addEventListener('click', (e) => {
+            e.preventDefault();
+            let nome = document.getElementById('nome').value;
+            let descricao = document.getElementById('descricao').value;
+            let preco = document.getElementById('preco').value;
+            let quantidade = document.getElementById('quantidade').value;
+
+            let produto = {
+                nome: nome,
+                descricao: descricao,
+                preco: preco,
+                quantidade: quantidade
+            };
+
+            produtos.push(produto);
+            atualizarTabela();
+            limparFormulario();
+        });
+
+        function atualizarTabela() {
+            let tabela = document.getElementById('corpo-tabela');
+            tabela.innerHTML = '';
+
+            produtos.forEach((produto, index) => {
+                let linha = document.createElement('tr');
+                linha.innerHTML = `
+                    <td>${produto.nome}</td>
+                    <td>${produto.descricao}</td>
+                    <td>${produto.preco}</td>
+                    <td>${produto.quantidade}</td>
+                    <td>
+                        <button onclick="editarProduto(${index})">Editar</button>
+                        <button onclick="excluirProduto(${index})">Excluir</button>
+                    </td>
+                `;
+                tabela.appendChild(linha);
+            });
+        }
+
+        function limparFormulario() {
+            document.getElementById('nome').value = '';
+            document.getElementById('descricao').value = '';
+            document.getElementById('preco').value = '';
+            document.getElementById('quantidade').value = '';
+        }
+
+        function editarProduto(index) {
+            let produto = produtos[index];
+            document.getElementById('nome').value = produto.nome;
+            document.getElementById('descricao').value = produto.descricao;
+            document.getElementById('preco').value = produto.preco;
+            document.getElementById('quantidade').value = produto.quantidade;
+
+            produtos.splice(index, 1);
+            atualizarTabela();
+        }
+
+        function excluirProduto(index) {
+            produtos.splice(index, 1);
+            atualizarTabela();
+        }
+    </script>
+</body>
+</html>
